@@ -92,8 +92,8 @@
 
     # Gimp avec plugins depuis la branche UNSTABLE
     unstable-pkgs.gimp-with-plugins
-    #audacity
-    unstable-pkgs.audacity
+    audacity
+    #unstable-pkgs.audacity
     
   ];
 

@@ -35,17 +35,17 @@
   };
 
   # Enable the X11 windowing system.
-  services.xserver.enable = true;
+  #services.xserver.enable = true;
 
   # Enable the GNOME Desktop Environment.
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  #services.displayManager.gdm.enable = true;
+  #services.desktopManager.gnome.enable = true;
 
   # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "fr";
-    variant = "";
-  };
+  #services.xserver.xkb = {
+  #  layout = "fr";
+  #  variant = "";
+  #};
 
   # Configure console keymap
   console.keyMap = "fr";
@@ -54,17 +54,17 @@
   services.printing.enable = true;
 
 
-  services.desktopManager.gnome.extraGSettingsOverridePackages = [
-    pkgs.nautilus-open-any-terminal
-  ];
+  #services.desktopManager.gnome.extraGSettingsOverridePackages = [
+  #  pkgs.nautilus-open-any-terminal
+  #];
 
-  environment.sessionVariables.NAUTILUS_4_EXTENSION_DIR = "${config.system.path}/lib/nautilus/extensions-4";
+  #environment.sessionVariables.NAUTILUS_4_EXTENSION_DIR = "${config.system.path}/lib/nautilus/extensions-4";
 
-  programs.nautilus-open-any-terminal = {
-    enable = true;
+  #programs.nautilus-open-any-terminal = {
+  #  enable = true;
     # Remplacez par le terminal que vous utilisez (ex: "kgx", "kitty", "alacritty"...)
-    terminal = "gnome-terminal"; 
-  };
+  #  terminal = "console"; 
+  #};
 
   # enable flatpak
   services.flatpak.enable = true;
@@ -152,11 +152,12 @@
   gparted 
   git
   libsecret
+  cifs-utils
   # nautilus 
-  nautilus
-  nautilus-python          # Requis pour l'extension
-  nautilus-open-any-terminal
-  gnome-terminal
+  #nautilus
+  #nautilus-python          # Requis pour l'extension
+  #nautilus-open-any-terminal
+  #gnome-terminal
 
   ffmpeg          # La base pour presque tous les formats audio/vidéo
   libva-utils     # Pour l'accélération matérielle
@@ -175,24 +176,24 @@
   
   ];
 
-   environment.gnome.excludePackages = with pkgs; [
-    gnome-packagekit # Supprime PackageKit
-    gnome-software
-    epiphany         # Navigateur Web GNOME (Web)
-    geary            # Client Mail
+   #environment.gnome.excludePackages = with pkgs; [
+   # gnome-packagekit # Supprime PackageKit
+   # gnome-software
+   # epiphany         # Navigateur Web GNOME (Web)
+   # geary            # Client Mail
     #gnome-characters # Table des caractères
-    gnome-maps       # Cartes
-    gnome-weather    # Météo
-    gnome-contacts   # Contacts
-    gnome-tour       # Le tutoriel de bienvenue
-    gnome-music      # Musique
-    gnome-photos     # Photos
-    totem            # Vidéos
-    tali             # Jeu
-    iagno            # Jeu
-    hitori           # Jeu
-    atomix           # Jeu
-  ];
+   # gnome-maps       # Cartes
+   # gnome-weather    # Météo
+   # gnome-contacts   # Contacts
+   # gnome-tour       # Le tutoriel de bienvenue
+   # gnome-music      # Musique
+   # gnome-photos     # Photos
+   # totem            # Vidéos
+   # tali             # Jeu
+   # iagno            # Jeu
+   # hitori           # Jeu
+   # atomix           # Jeu
+  #];
 
  
  
@@ -218,6 +219,29 @@
       options = "--delete-older-than 15d";
     };
   };
+
+
+#point de montage du dossier partagé
+fileSystems."/run/user/1000/gvfs/smb-share:server=192.168.122.1,share=share_nixos" = {
+  device = "//192.168.122.1/share_nixos";
+  fsType = "cifs";
+  options = [
+    "credentials=/etc/nixos/smb-secrets"
+    "uid=1000" # UID de crazypi
+    "gid=1000" # GID du groupe de crazypi
+    "file_mode=0644"
+    "dir_mode=0755"
+    "iocharset=utf8"
+    "vers=3.0"
+    "nofail"
+    "x-systemd.automount"
+    "x-systemd.idle-timeout=60"
+    "x-systemd.device-timeout=5s"
+    "x-systemd.mount-timeout=5s"
+  ];
+};
+
+
 
 # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";

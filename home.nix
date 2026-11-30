@@ -1,4 +1,4 @@
-{ config, pkgs, unstable-pkgs, ... }:
+{ config, pkgs, lib, unstable-pkgs, isGnome, ... }:
 
 {
   # Informations sur l'utilisateur et le répertoire personnel
@@ -34,7 +34,7 @@
     zoom-us
         #audacity
     
-    gnome-tweaks
+    
     #pour la programation rust 
     rustc          # Le compilateur
     cargo          # Le gestionnaire de paquets et de build
@@ -45,15 +45,15 @@
     
     # LE COMPILATEUR C (pour le linker)
     gcc
-    
+    audacity
 
 
-
+    #gnome-tweaks
     #gnome extention
-    gnomeExtensions.dash-to-dock
-    gnomeExtensions.appindicator
-    gnomeExtensions.system-monitor
-    gnomeExtensions.quick-lofi
+    #gnomeExtensions.dash-to-dock
+    #gnomeExtensions.appindicator
+    #gnomeExtensions.system-monitor
+    #gnomeExtensions.quick-lofi
 
         #
 
@@ -69,14 +69,22 @@
     # Gimp avec plugins depuis la branche UNSTABLE
     unstable-pkgs.gimp-with-plugins
     #audacity
-    unstable-pkgs.audacity
+    #unstable-pkgs.audacity
     
-  ];
-
+  ]
+  
+  ++ (if isGnome then [
+    gnome-tweaks
+    gnomeExtensions.dash-to-dock
+    gnomeExtensions.appindicator
+    gnomeExtensions.system-monitor
+    gnomeExtensions.quick-lofi
+    gnomeExtensions.blur-my-shell
+  ] else []);
 
 
   # --- Tes réglages Dash to Dock récupérés ---
-  dconf.settings = {
+  dconf.settings =  lib.mkIf isGnome {
     "org/gnome/shell/extensions/dash-to-dock" = {
       background-opacity = 0.06;
       custom-theme-shrink = true;
@@ -86,6 +94,10 @@
       preferred-monitor = -2;
       preferred-monitor-by-connector = "eDP-1";
       transparency-mode = "FIXED";
+
+    };
+    "org/gnome/desktop/interface" = {
+    middle-click-paste = true;
     };
   };
 
